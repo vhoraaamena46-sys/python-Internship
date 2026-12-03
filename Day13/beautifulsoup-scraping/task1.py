@@ -21,3 +21,4 @@ role = soup.find(class_="role").text
 # Print results
 print("Name:", name)
 print("Role:", role)
+print("Location:", soup.find(class_="location").text)
