@@ -1,12 +1,20 @@
+
+mode = "Global Mode"
+
 def outer():
-    status="pending"
-    
+
+    mode = "Enclosing Mode"
+
     def inner():
-       nonlocal status
-       status="Continue"
-       
-       
+
+        mode = "Local Mode"
+        print("Inside inner function:", mode)
+
     inner()
-    print("Current Status:",status)
-outer()    
-   
+
+    print("Inside outer function:", mode)
+
+
+outer()
+
+print("Outside functions:", mode)

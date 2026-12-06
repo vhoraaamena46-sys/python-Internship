@@ -1,23 +1,14 @@
-def make_counter():
-    count=0
-    
-    def counter():
-        nonlocal count
-        count=count+1
-        return count
-   
-    return counter
-    
-    
-c1=make_counter()
-c2=make_counter()    
+def task_status():
 
-c1()
-c1()
-c1()
+    status = "pending"
 
-c2()
-c2()
+    def update_status():
+        nonlocal status
+        status = "completed"
 
-print("Counter 1:",c1())
-print("Counter 2:",c2())
+    update_status()
+
+    print("Final status:", status)
+
+
+task_status()

@@ -1,15 +1,24 @@
-def make_greeting(language):
-    
-    def greet(name):
-        if language == "english":
-            print("Hello,",name)
-        elif language == "hindi":
-            print("Namaste,",name) 
-            
-    return greet
-    
-g1=make_greeting("english")
-g2=make_greeting("hindi")
+def make_counter():
 
-g1("Riya")
-g2("Aman")               
+    count = 0
+
+    def counter():
+        nonlocal count
+        count += 1
+        return count
+
+    return counter
+
+
+counter1 = make_counter()
+counter2 = make_counter()
+
+counter1()
+counter1()
+counter1()
+
+counter2()
+counter2()
+
+print("Counter 1:", counter1())
+print("Counter 2:", counter2())
